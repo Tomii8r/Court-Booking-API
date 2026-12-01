@@ -70,6 +70,7 @@ Java/PostgreSQL install is required.
 
 1. Create your local environment file (optional, defaults work out of the box):
    ```bash
+<<<<<<< HEAD
    cp .env.example .env
    ```
 
@@ -88,3 +89,6 @@ Java/PostgreSQL install is required.
    docker compose down          # keep the database volume
    docker compose down -v       # also delete the database data
    ```
+
+   git clone https://github.com/Tomii8r/Court-Booking-API/edit/main/README.md
+
