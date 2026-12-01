@@ -67,4 +67,4 @@ Secured using **Spring Security & JWT (JSON Web Tokens)**:
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/your-username/court-booking-api.git](https://github.com/your-username/court-booking-api.git)
+   git clone https://github.com/Tomii8r/Court-Booking-API/edit/main/README.md
