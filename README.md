@@ -90,5 +90,4 @@ Java/PostgreSQL install is required.
    docker compose down -v       # also delete the database data
    ```
 
-   git clone https://github.com/Tomii8r/Court-Booking-API/edit/main/README.md
-
+   git clone https://github.com/Tomii8r/Court-Booking-API
