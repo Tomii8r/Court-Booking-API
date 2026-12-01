@@ -63,8 +63,28 @@ Secured using **Spring Security & JWT (JSON Web Tokens)**:
 
 ---
 
-## ⚙️ Getting Started (Local Setup)
+## ⚙️ Getting Started (Docker)
 
-1. Clone the repository:
+The whole stack (Spring Boot API + PostgreSQL) runs in containers, so no local
+Java/PostgreSQL install is required.
+
+1. Create your local environment file (optional, defaults work out of the box):
    ```bash
-   git clone [https://github.com/your-username/court-booking-api.git](https://github.com/your-username/court-booking-api.git)
+   cp .env.example .env
+   ```
+
+2. Build and start everything:
+   ```bash
+   docker compose up --build
+   ```
+
+3. Open the services:
+   - API: http://localhost:8080
+   - Swagger UI: http://localhost:8080/swagger-ui.html
+   - PostgreSQL: localhost:5432
+
+4. Stop the stack:
+   ```bash
+   docker compose down          # keep the database volume
+   docker compose down -v       # also delete the database data
+   ```
