@@ -53,7 +53,7 @@ Secured using **Spring Security & JWT (JSON Web Tokens)**:
 ## 🛠️ Technology Stack
 - **Java 25**
 - **Spring Boot**
-- **Spring Security + JWT**
+- **Spring Security**
 - **Spring Data JPA / Hibernate**
 - **PostgreSQL**
 - **Thymeleaf & Bootstrap** (Internal UI Dashboard)

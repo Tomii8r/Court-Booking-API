@@ -52,3 +52,5 @@ You are an expert backend software engineer working on a Spring Boot (Java 25) p
     - **Do not write excessive or redundant unit/integration tests.**
     - Focus tests strictly on critical business logic (e.g., the overlap validation engine for court reservations and automatic price calculation).
     - Avoid mocking everything just for the sake of 100% code coverage. Write meaningful tests only where regression risks are high.
+
+*"For Thymeleaf and Bootstrap UI tasks, strictly follow the design system defined in `UI_GUIDELINES.md`."*
