@@ -24,7 +24,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-courtbooking}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-courtbooking}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-courtbooking}
-      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-validate}
     ports:
       - "${APP_PORT:-8080}:8080"
 
