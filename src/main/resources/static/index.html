@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Dashboard &middot; Court Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-pitch sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="fw-bold">Court Booking</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Reservations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Pitches</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Staff</a></li>
+        </ul>
+
+        <div class="dropdown">
+          <a class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-2"
+             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar" aria-hidden="true">A</span>
+            <span>Admin</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Log out</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h1 class="page-title mb-1">Live Dashboard</h1>
+        <p class="page-subtitle mb-0">
+          Real-time overview of today's bookings and court availability &middot;
+          <span id="today">Today</span>
+        </p>
+      </div>
+      <a href="#" class="btn btn-primary px-3 py-2">
+        <i class="bi bi-plus-lg me-1"></i> New Reservation
+      </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-green"><i class="bi bi-calendar-check"></i></div>
+          <div>
+            <div class="stat-value">14</div>
+            <div class="stat-label">Bookings Today</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-lime"><i class="bi bi-broadcast"></i></div>
+          <div>
+            <div class="stat-value d-flex align-items-center gap-2">
+              3 <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <div class="stat-label">Playing Now</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-amber"><i class="bi bi-cash-stack"></i></div>
+          <div>
+            <div class="stat-value">$68,500</div>
+            <div class="stat-label">Revenue Today</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-slate"><i class="bi bi-pie-chart"></i></div>
+          <div>
+            <div class="stat-value">82%</div>
+            <div class="stat-label">Occupancy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card-surface h-100">
+          <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+            <div>
+              <h2 class="section-title mb-0">Live &amp; Upcoming</h2>
+              <p class="section-subtitle mb-0">Today's court schedule</p>
+            </div>
+            <span class="badge-live"><span class="live-dot" aria-hidden="true"></span> 3 live</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover table-pitch align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Court</th>
+                  <th>Client</th>
+                  <th>Phone</th>
+                  <th class="text-end">Total</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="time-slot">18:00 &ndash; 19:30</td>
+                  <td>Court 1</td>
+                  <td class="client-name">Mariano Diaz</td>
+                  <td class="client-phone">+54 11 5555-1234</td>
+                  <td class="text-end total-price">$9,000</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><span class="status-pill status-live"><span class="live-dot" aria-hidden="true"></span>Live</span></td>
+                  <td class="text-end">
+                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-slot">19:00 &ndash; 20:00</td>
+                  <td>Court 2</td>
+                  <td class="client-name">Lucia Fernandez</td>
+                  <td class="client-phone">+54 11 5555-8899</td>
+                  <td class="text-end total-price">$10,000</td>
+                  <td><span class="badge badge-deposit">Deposit</span></td>
+                  <td><span class="status-pill status-ending">Ending soon</span></td>
+                  <td class="text-end">
+                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-slot">19:30 &ndash; 21:00</td>
+                  <td>Court 3</td>
+                  <td class="client-name">Diego Perez</td>
+                  <td class="client-phone">+54 11 5555-4321</td>
+                  <td class="text-end total-price">$13,500</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                  <td><span class="status-pill status-upcoming">Upcoming</span></td>
+                  <td class="text-end">
+                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-slot">20:00 &ndash; 21:00</td>
+                  <td>Court 1</td>
+                  <td class="client-name">Sofia Gomez</td>
+                  <td class="client-phone">+54 11 5555-7788</td>
+                  <td class="text-end total-price">$9,000</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><span class="status-pill status-upcoming">Upcoming</span></td>
+                  <td class="text-end">
+                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-slot">17:00 &ndash; 18:00</td>
+                  <td>Court 2</td>
+                  <td class="client-name">Juan Alvarez</td>
+                  <td class="client-phone">+54 11 5555-3300</td>
+                  <td class="text-end total-price">$10,000</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><span class="status-pill status-completed">Completed</span></td>
+                  <td class="text-end">
+                    <span class="tick-done" title="Completed" aria-label="Completed"><i class="bi bi-check2-all"></i></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-surface h-100">
+          <div class="p-3 border-bottom">
+            <h2 class="section-title mb-0">Court Availability</h2>
+            <p class="section-subtitle mb-0">Right now</p>
+          </div>
+          <ul class="availability-list list-unstyled mb-0">
+            <li class="availability-item">
+              <div>
+                <div class="availability-name">Court 1</div>
+                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
+              </div>
+              <span class="status-pill status-inplay">In play</span>
+            </li>
+            <li class="availability-item">
+              <div>
+                <div class="availability-name">Court 2</div>
+                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
+              </div>
+              <span class="status-pill status-ending">Ending soon</span>
+            </li>
+            <li class="availability-item">
+              <div>
+                <div class="availability-name">Court 3</div>
+                <div class="availability-meta">Synthetic turf &middot; Outdoor</div>
+              </div>
+              <span class="status-pill status-available">Available</span>
+            </li>
+            <li class="availability-item">
+              <div>
+                <div class="availability-name">Court 4</div>
+                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
+              </div>
+              <span class="status-pill status-maintenance">Maintenance</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-muted py-3 small">
+      Court Booking &middot; Internal dashboard
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          crossorigin="anonymous"></script>
+  <script>
+    const todayEl = document.getElementById("today");
+    if (todayEl) {
+      todayEl.textContent = new Date().toLocaleDateString("en-US", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+  </script>
+</body>
+</html>
