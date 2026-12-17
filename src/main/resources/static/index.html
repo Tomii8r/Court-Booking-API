@@ -41,7 +41,11 @@
           <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item" href="#">Profile</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Log out</a></li>
+            <li>
+              <form action="/logout" method="post" class="m-0">
+                <button type="submit" class="dropdown-item">Log out</button>
+              </form>
+            </li>
           </ul>
         </div>
       </div>

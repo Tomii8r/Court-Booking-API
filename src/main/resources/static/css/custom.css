@@ -388,3 +388,13 @@ body {
   color: #64748B;
   font-size: 0.8125rem;
 }
+
+.alert-pending {
+  background-color: #FEE2E2;
+  border: 1px solid #EF4444;
+  color: #991B1B;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
