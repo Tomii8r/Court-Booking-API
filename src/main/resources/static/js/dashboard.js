@@ -233,6 +233,8 @@
     }
   }
 
+  document.addEventListener("dashboard:refresh", loadDashboard);
+
   renderToday();
   loadDashboard();
 })();

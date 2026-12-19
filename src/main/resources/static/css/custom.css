@@ -403,3 +403,53 @@ body {
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+.form-select {
+  border-color: var(--card-border);
+}
+
+.form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.modal-pitch {
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.modal-header-pitch {
+  background-color: var(--pitch-dark);
+  border-bottom: 3px solid var(--pitch-lime);
+  color: #FFFFFF;
+}
+
+.reservation-total-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: #F8FAFC;
+  border: 1px dashed var(--card-border);
+  border-radius: 0.75rem;
+}
+
+.reservation-total-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+}
+
+.datetime-picker-native {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+}
