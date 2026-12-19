@@ -71,7 +71,7 @@
         <div class="stat-card">
           <div class="stat-icon stat-icon-green"><i class="bi bi-calendar-check"></i></div>
           <div>
-            <div class="stat-value">14</div>
+            <div class="stat-value" id="stat-bookings">0</div>
             <div class="stat-label">Bookings Today</div>
           </div>
         </div>
@@ -81,7 +81,8 @@
           <div class="stat-icon stat-icon-lime"><i class="bi bi-broadcast"></i></div>
           <div>
             <div class="stat-value d-flex align-items-center gap-2">
-              3 <span class="live-dot" aria-hidden="true"></span>
+              <span id="stat-playing">0</span>
+              <span class="live-dot" id="playing-dot" aria-hidden="true"></span>
             </div>
             <div class="stat-label">Playing Now</div>
           </div>
@@ -91,7 +92,7 @@
         <div class="stat-card">
           <div class="stat-icon stat-icon-amber"><i class="bi bi-cash-stack"></i></div>
           <div>
-            <div class="stat-value">$68,500</div>
+            <div class="stat-value" id="stat-revenue">$0</div>
             <div class="stat-label">Revenue Today</div>
           </div>
         </div>
@@ -100,7 +101,7 @@
         <div class="stat-card">
           <div class="stat-icon stat-icon-slate"><i class="bi bi-pie-chart"></i></div>
           <div>
-            <div class="stat-value">82%</div>
+            <div class="stat-value" id="stat-occupancy">0%</div>
             <div class="stat-label">Occupancy</div>
           </div>
         </div>
@@ -115,7 +116,7 @@
               <h2 class="section-title mb-0">Live &amp; Upcoming</h2>
               <p class="section-subtitle mb-0">Today's court schedule</p>
             </div>
-            <span class="badge-live"><span class="live-dot" aria-hidden="true"></span> 3 live</span>
+            <span class="badge-live" id="live-badge"><span class="live-dot" aria-hidden="true"></span> <span id="live-count">0</span> live</span>
           </div>
 
           <div class="table-responsive">
@@ -132,76 +133,7 @@
                   <th class="text-end">Action</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="time-slot">18:00 &ndash; 19:30</td>
-                  <td>Court 1</td>
-                  <td class="client-name">Mariano Diaz</td>
-                  <td class="client-phone">+54 11 5555-1234</td>
-                  <td class="text-end total-price">$9,000</td>
-                  <td><span class="badge badge-paid">Paid</span></td>
-                  <td><span class="status-pill status-live"><span class="live-dot" aria-hidden="true"></span>Live</span></td>
-                  <td class="text-end">
-                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
-                      <i class="bi bi-check-lg"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="time-slot">19:00 &ndash; 20:00</td>
-                  <td>Court 2</td>
-                  <td class="client-name">Lucia Fernandez</td>
-                  <td class="client-phone">+54 11 5555-8899</td>
-                  <td class="text-end total-price">$10,000</td>
-                  <td><span class="badge badge-deposit">Deposit</span></td>
-                  <td><span class="status-pill status-ending">Ending soon</span></td>
-                  <td class="text-end">
-                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
-                      <i class="bi bi-check-lg"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="time-slot">19:30 &ndash; 21:00</td>
-                  <td>Court 3</td>
-                  <td class="client-name">Diego Perez</td>
-                  <td class="client-phone">+54 11 5555-4321</td>
-                  <td class="text-end total-price">$13,500</td>
-                  <td><span class="badge badge-pending">Pending</span></td>
-                  <td><span class="status-pill status-upcoming">Upcoming</span></td>
-                  <td class="text-end">
-                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
-                      <i class="bi bi-check-lg"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="time-slot">20:00 &ndash; 21:00</td>
-                  <td>Court 1</td>
-                  <td class="client-name">Sofia Gomez</td>
-                  <td class="client-phone">+54 11 5555-7788</td>
-                  <td class="text-end total-price">$9,000</td>
-                  <td><span class="badge badge-paid">Paid</span></td>
-                  <td><span class="status-pill status-upcoming">Upcoming</span></td>
-                  <td class="text-end">
-                    <button type="button" class="tick-btn" title="Mark as completed" aria-label="Mark as completed">
-                      <i class="bi bi-check-lg"></i>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="time-slot">17:00 &ndash; 18:00</td>
-                  <td>Court 2</td>
-                  <td class="client-name">Juan Alvarez</td>
-                  <td class="client-phone">+54 11 5555-3300</td>
-                  <td class="text-end total-price">$10,000</td>
-                  <td><span class="badge badge-paid">Paid</span></td>
-                  <td><span class="status-pill status-completed">Completed</span></td>
-                  <td class="text-end">
-                    <span class="tick-done" title="Completed" aria-label="Completed"><i class="bi bi-check2-all"></i></span>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="reservations-body"></tbody>
             </table>
           </div>
         </div>
@@ -213,36 +145,7 @@
             <h2 class="section-title mb-0">Court Availability</h2>
             <p class="section-subtitle mb-0">Right now</p>
           </div>
-          <ul class="availability-list list-unstyled mb-0">
-            <li class="availability-item">
-              <div>
-                <div class="availability-name">Court 1</div>
-                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
-              </div>
-              <span class="status-pill status-inplay">In play</span>
-            </li>
-            <li class="availability-item">
-              <div>
-                <div class="availability-name">Court 2</div>
-                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
-              </div>
-              <span class="status-pill status-ending">Ending soon</span>
-            </li>
-            <li class="availability-item">
-              <div>
-                <div class="availability-name">Court 3</div>
-                <div class="availability-meta">Synthetic turf &middot; Outdoor</div>
-              </div>
-              <span class="status-pill status-available">Available</span>
-            </li>
-            <li class="availability-item">
-              <div>
-                <div class="availability-name">Court 4</div>
-                <div class="availability-meta">Synthetic turf &middot; Indoor</div>
-              </div>
-              <span class="status-pill status-maintenance">Maintenance</span>
-            </li>
-          </ul>
+          <ul class="availability-list list-unstyled mb-0" id="pitches-list"></ul>
         </div>
       </div>
     </div>
@@ -254,13 +157,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
           crossorigin="anonymous"></script>
-  <script>
-    const todayEl = document.getElementById("today");
-    if (todayEl) {
-      todayEl.textContent = new Date().toLocaleDateString("en-US", {
-        weekday: "long", year: "numeric", month: "long", day: "numeric"
-      });
-    }
-  </script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
