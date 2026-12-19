@@ -1,6 +1,6 @@
 # UI & Design System Guidelines - Court Booking API
 
-You are working on the internal web dashboard for **Court Booking API**, built with **Thymeleaf** and **Bootstrap 5**. Follow this design system strictly whenever creating or modifying HTML templates, CSS files, or UI components.
+You are working on the internal web dashboard for **Court Booking API**, built with **Bootstrap 5** and **vanilla JavaScript** consuming the REST API (`/api/**`). Thymeleaf remains optional for server-rendered pages that don't need client-side data. Follow this design system strictly whenever creating or modifying HTML, CSS, JavaScript, or UI components.
 
 ## 🎨 Color Palette ("Night Pitch" / *Cancha Nocturna*)
 
@@ -29,7 +29,7 @@ Apply consistent badge and alert styling across the live dashboard and reservati
 1. **Override via CSS Variables:** Place custom styles in `src/main/resources/static/css/custom.css` loaded *after* Bootstrap CSS. Override `--bs-*` root variables instead of writing brittle `!important` rules.
 2. **Navbar Styling:** Use `#0F5132` as the navbar background with a `3px solid #84CC16` bottom border and white/light text.
 3. **High Scannability:** Prioritize tabular clarity for time slots (`start_time` - `end_time`), court names, client phone numbers, and quick-action buttons (such as the one-click completion tick).
-4. **No Heavy Frontend Frameworks:** Stick strictly to server-side **Thymeleaf** fragments/templates and **Bootstrap 5** utilities/components. Keep custom JavaScript minimal and vanilla.
+4. **No Heavy Frontend Frameworks:** Stick strictly to **Bootstrap 5** utilities/components and minimal **vanilla JavaScript** that consumes the REST API (`fetch` with same-origin session cookies). Render dynamic data safely with `createElement`/`textContent` — never `innerHTML` with user-provided data. Do not introduce React, Vue, Angular, or a frontend build step. Server-side **Thymeleaf** is allowed for pages that don't need client-side data.
 
 ---
 
