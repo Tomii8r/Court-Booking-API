@@ -17,4 +17,15 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             """)
     List<Reservation> findOverlapping(@Param("dayStart") OffsetDateTime dayStart,
                                       @Param("dayEnd") OffsetDateTime dayEnd);
+
+    @Query("""
+            select count(r) from Reservation r
+            where r.pitch.id = :pitchId
+              and r.completed = false
+              and r.startTime < :endTime
+              and r.endTime > :startTime
+            """)
+    long countActiveOverlap(@Param("pitchId") Long pitchId,
+                            @Param("startTime") OffsetDateTime startTime,
+                            @Param("endTime") OffsetDateTime endTime);
 }

@@ -100,7 +100,7 @@ public class DashboardService {
                 }
             }
             pitchAvailabilities.add(new PitchAvailability(
-                    pitch.getId(), pitch.getName(), pitch.getDescription(), status));
+                    pitch.getId(), pitch.getName(), pitch.getDescription(), pitch.getPricePerHour(), status));
         }
 
         int occupancyPct = activePitches == 0
