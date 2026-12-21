@@ -36,6 +36,13 @@
     MAINTENANCE: { cls: "status-maintenance", label: "Maintenance" }
   };
 
+  const deleteModalEl = document.getElementById("deletePitchModal");
+  const deletePitchName = document.getElementById("delete-pitch-name");
+  const deleteErrorEl = document.getElementById("delete-pitch-error");
+  const deleteConfirmButton = document.getElementById("delete-pitch-confirm");
+
+  let pendingDeletePitch = null;
+
   function formatTime(iso) {
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) {
@@ -73,6 +80,86 @@
     }
     pill.appendChild(document.createTextNode(info.label));
     return pill;
+  }
+
+  function showDeleteError(message) {
+    if (!deleteErrorEl) {
+      return;
+    }
+    deleteErrorEl.textContent = message;
+    deleteErrorEl.classList.remove("d-none");
+  }
+
+  function clearDeleteError() {
+    if (!deleteErrorEl) {
+      return;
+    }
+    deleteErrorEl.textContent = "";
+    deleteErrorEl.classList.add("d-none");
+  }
+
+  async function fetchCsrfToken() {
+    const response = await fetch("/api/csrf", {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin"
+    });
+    const contentType = response.headers.get("content-type") || "";
+    if (response.redirected || response.status === 401 || response.status === 403
+        || !contentType.includes("application/json")) {
+      window.location.href = "/login.html";
+      return null;
+    }
+    if (!response.ok) {
+      throw new Error("Failed to get CSRF token: " + response.status);
+    }
+    const data = await response.json();
+    return data.token;
+  }
+
+  async function requestWithCsrf(url, method, body) {
+    const csrfToken = await fetchCsrfToken();
+    if (!csrfToken) {
+      return null;
+    }
+
+    const headers = {
+      "Accept": "application/json",
+      "X-XSRF-TOKEN": csrfToken
+    };
+    const options = {
+      method: method,
+      headers: headers,
+      credentials: "same-origin"
+    };
+    if (body !== undefined) {
+      headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(url, options);
+    if (response.redirected || response.status === 401) {
+      window.location.href = "/login.html";
+      return null;
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+    let data = null;
+    if (contentType.includes("application/json")) {
+      data = await response.json();
+    }
+    return { status: response.status, ok: response.ok, data: data };
+  }
+
+  function openDeleteModal(pitch) {
+    pendingDeletePitch = pitch;
+    clearDeleteError();
+    if (deletePitchName) {
+      deletePitchName.textContent = pitch.name || "";
+    }
+    if (deleteConfirmButton) {
+      deleteConfirmButton.disabled = false;
+    }
+    bootstrap.Modal.getOrCreateInstance(deleteModalEl).show();
   }
 
   function renderSummary(summary) {
@@ -168,7 +255,26 @@
       info.appendChild(name);
       info.appendChild(meta);
       item.appendChild(info);
-      item.appendChild(createStatusPill(p.status, PITCH_STATUS));
+
+      const actions = document.createElement("div");
+      actions.className = "d-flex align-items-center gap-2";
+      actions.appendChild(createStatusPill(p.status, PITCH_STATUS));
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "btn btn-sm btn-outline-danger";
+      deleteButton.title = "Delete pitch";
+      deleteButton.setAttribute("aria-label", "Delete pitch");
+      const deleteIcon = document.createElement("i");
+      deleteIcon.className = "bi bi-trash";
+      deleteIcon.setAttribute("aria-hidden", "true");
+      deleteButton.appendChild(deleteIcon);
+      deleteButton.addEventListener("click", function () {
+        openDeleteModal(p);
+      });
+      actions.appendChild(deleteButton);
+
+      item.appendChild(actions);
       list.appendChild(item);
     });
   }
@@ -231,6 +337,57 @@
       console.error("Failed to load dashboard:", error);
       renderLoadError();
     }
+  }
+
+  if (deleteConfirmButton) {
+    deleteConfirmButton.addEventListener("click", async function () {
+      if (!pendingDeletePitch) {
+        return;
+      }
+      clearDeleteError();
+      deleteConfirmButton.disabled = true;
+      try {
+        const result = await requestWithCsrf(
+          "/api/pitches/" + pendingDeletePitch.id,
+          "DELETE");
+        if (!result) {
+          return;
+        }
+        if (result.status === 403) {
+          showDeleteError("Your session or request token is invalid. Please try again.");
+          return;
+        }
+        if (!result.ok) {
+          showDeleteError(
+            (result.data && result.data.message)
+              ? result.data.message
+              : "Unable to delete the pitch.");
+          return;
+        }
+
+        const modalInstance = bootstrap.Modal.getInstance(deleteModalEl);
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+        pendingDeletePitch = null;
+        await loadDashboard();
+      } catch (error) {
+        console.error("Failed to delete pitch:", error);
+        showDeleteError("Unable to delete the pitch. Please try again.");
+      } finally {
+        deleteConfirmButton.disabled = false;
+      }
+    });
+  }
+
+  if (deleteModalEl) {
+    deleteModalEl.addEventListener("hidden.bs.modal", function () {
+      pendingDeletePitch = null;
+      clearDeleteError();
+      if (deleteConfirmButton) {
+        deleteConfirmButton.disabled = false;
+      }
+    });
   }
 
   document.addEventListener("dashboard:refresh", loadDashboard);
