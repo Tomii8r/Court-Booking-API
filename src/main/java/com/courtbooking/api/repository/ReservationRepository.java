@@ -28,4 +28,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     long countActiveOverlap(@Param("pitchId") Long pitchId,
                             @Param("startTime") OffsetDateTime startTime,
                             @Param("endTime") OffsetDateTime endTime);
+
+    boolean existsByPitchId(Long pitchId);
 }
