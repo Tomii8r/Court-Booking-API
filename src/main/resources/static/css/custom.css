@@ -453,3 +453,19 @@ body {
   border: 0;
   padding: 0;
 }
+
+.pitch-description {
+  max-width: 320px;
+  color: #475569;
+  font-size: 0.8125rem;
+}
+
+.date-cell {
+  color: #475569;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.table-actions {
+  white-space: nowrap;
+}
