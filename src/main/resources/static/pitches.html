@@ -62,12 +62,13 @@
         <a href="index.html" class="btn btn-outline-secondary px-3 py-2">
           <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
         </a>
-        <button type="button" class="btn btn-primary px-3 py-2"
-                data-bs-toggle="modal" data-bs-target="#newPitchModal">
+        <button type="button" class="btn btn-primary px-3 py-2" id="new-pitch-btn">
           <i class="bi bi-plus-lg me-1"></i> New Pitch
         </button>
       </div>
     </div>
+
+    <div id="pitches-alert" class="alert alert-pending d-none mb-3" role="alert"></div>
 
     <div class="card-surface">
       <div class="p-3 border-bottom">
@@ -98,13 +99,13 @@
     </footer>
   </main>
 
-  <div class="modal fade" id="newPitchModal" tabindex="-1"
-       aria-labelledby="newPitchModalLabel" aria-hidden="true">
+  <div class="modal fade" id="pitchModal" tabindex="-1"
+       aria-labelledby="pitchModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content modal-pitch">
-        <form id="newPitchForm" novalidate>
+        <form id="pitchForm" novalidate>
           <div class="modal-header modal-header-pitch">
-            <h2 class="modal-title fs-5" id="newPitchModalLabel">New Pitch</h2>
+            <h2 class="modal-title fs-5" id="pitchModalLabel">New Pitch</h2>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
@@ -146,10 +147,36 @@
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="btn btn-primary px-3" id="pitch-submit">
-              <i class="bi bi-check-lg me-1"></i> Create Pitch
+              <i class="bi bi-check-lg me-1"></i>
+              <span id="pitch-submit-label">Create Pitch</span>
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deletePitchModal" tabindex="-1"
+       aria-labelledby="deletePitchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-pitch">
+        <div class="modal-header modal-header-pitch">
+          <h2 class="modal-title fs-5" id="deletePitchModalLabel">Delete Pitch</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="delete-pitch-error" class="alert alert-pending d-none mb-3" role="alert"></div>
+          <p class="mb-0">
+            Are you sure you want to delete <strong id="delete-pitch-name"></strong>?
+            This action cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="delete-pitch-confirm">
+            <i class="bi bi-trash me-1"></i> Delete
+          </button>
+        </div>
       </div>
     </div>
   </div>
