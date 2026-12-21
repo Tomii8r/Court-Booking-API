@@ -20,6 +20,56 @@
   const tbody = document.getElementById("pitches-body");
   const form = document.getElementById("newPitchForm");
   const errorEl = document.getElementById("pitch-error");
+  const nameInput = document.getElementById("pitch-name");
+  const priceInput = document.getElementById("pitch-price");
+  const activeInput = document.getElementById("pitch-active");
+  const descriptionInput = document.getElementById("pitch-description");
+  const submitButton = document.getElementById("pitch-submit");
+  const modalEl = document.getElementById("newPitchModal");
+
+  function showError(message) {
+    if (!errorEl) {
+      return;
+    }
+    errorEl.textContent = message;
+    errorEl.classList.remove("d-none");
+  }
+
+  function clearError() {
+    if (!errorEl) {
+      return;
+    }
+    errorEl.textContent = "";
+    errorEl.classList.add("d-none");
+  }
+
+  function resetForm() {
+    if (form) {
+      form.reset();
+    }
+    clearError();
+    if (submitButton) {
+      submitButton.disabled = false;
+    }
+  }
+
+  async function fetchCsrfToken() {
+    const response = await fetch("/api/csrf", {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin"
+    });
+    const contentType = response.headers.get("content-type") || "";
+    if (response.redirected || response.status === 401 || response.status === 403
+        || !contentType.includes("application/json")) {
+      window.location.href = "/login.html";
+      return null;
+    }
+    if (!response.ok) {
+      throw new Error("Failed to get CSRF token: " + response.status);
+    }
+    const data = await response.json();
+    return data.token;
+  }
 
   function formatDateTime(iso) {
     if (!iso) {
@@ -130,12 +180,93 @@
   }
 
   if (form) {
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      if (errorEl) {
-        errorEl.textContent = "Pitch creation is not available yet.";
-        errorEl.classList.remove("d-none");
+      clearError();
+
+      const name = nameInput ? nameInput.value.trim() : "";
+      if (!name) {
+        showError("Pitch name is required.");
+        return;
       }
+
+      const pricePerHour = priceInput ? Number(priceInput.value) : NaN;
+      if (!Number.isFinite(pricePerHour) || pricePerHour <= 0) {
+        showError("Price per hour must be greater than 0.");
+        return;
+      }
+
+      const description = descriptionInput ? descriptionInput.value.trim() : "";
+      const active = activeInput ? activeInput.checked : true;
+
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+      try {
+        const csrfToken = await fetchCsrfToken();
+        if (!csrfToken) {
+          return;
+        }
+
+        const response = await fetch("/api/pitches", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-XSRF-TOKEN": csrfToken
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            name: name,
+            description: description || null,
+            pricePerHour: pricePerHour,
+            active: active
+          })
+        });
+
+        const contentType = response.headers.get("content-type") || "";
+        if (response.redirected || response.status === 401) {
+          window.location.href = "/login.html";
+          return;
+        }
+        if (response.status === 403) {
+          showError("Your session or request token is invalid. Please try again.");
+          return;
+        }
+
+        let data = null;
+        if (contentType.includes("application/json")) {
+          data = await response.json();
+        }
+
+        if (!response.ok) {
+          showError((data && data.message) ? data.message : "Unable to create the pitch.");
+          return;
+        }
+
+        const modalInstance = modalEl ? bootstrap.Modal.getInstance(modalEl) : null;
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+        resetForm();
+        loadPitches();
+      } catch (error) {
+        console.error("Failed to create pitch:", error);
+        showError("Unable to create the pitch. Please try again.");
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }
+    });
+  }
+
+  if (modalEl) {
+    modalEl.addEventListener("show.bs.modal", function () {
+      clearError();
+    });
+    modalEl.addEventListener("hidden.bs.modal", function () {
+      resetForm();
     });
   }
 
